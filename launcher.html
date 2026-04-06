@@ -64,18 +64,22 @@
   }
   .reopen-btn:hover { border-color: #888; color: #ddd; }
 
-  /* Main area — 3 columns: current slide | notes | next slide */
+  /* Main area — slides stack on left | notes centered | spacer */
   .main {
     display: grid;
     grid-template-columns: 1fr 30% 1fr;
     gap: 20px; padding: 16px; min-height: 0; align-items: stretch;
   }
 
-  /* Slide previews */
-  .preview-col { display: flex; flex-direction: column; min-height: 0; }
+  /* Slides stacked column */
+  .preview-col {
+    display: flex; flex-direction: column; gap: 12px; min-height: 0;
+  }
+  .preview-wrap-current { flex: 3; min-height: 0; display: flex; flex-direction: column; }
+  .preview-wrap-next    { flex: 2; min-height: 0; display: flex; flex-direction: column; }
   .preview-label {
     font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em;
-    opacity: 0.4; margin-bottom: 6px; text-align: center;
+    opacity: 0.4; margin-bottom: 4px; text-align: center;
   }
   .preview-col iframe {
     flex: 1; width: 100%; border: 1px solid #2a2a2a; border-radius: 8px;
@@ -133,10 +137,16 @@
   </div>
 
   <div class="main">
-    <!-- Left: current slide -->
+    <!-- Left: slides stacked -->
     <div class="preview-col">
-      <div class="preview-label">Current Slide</div>
-      <iframe id="preview-current" src="slides.html?preview" sandbox="allow-scripts allow-same-origin"></iframe>
+      <div class="preview-wrap-current">
+        <div class="preview-label">Current Slide</div>
+        <iframe id="preview-current" src="slides.html?preview" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+      <div class="preview-wrap-next">
+        <div class="preview-label">Up Next</div>
+        <iframe id="preview-next" src="slides.html?preview" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
     </div>
 
     <!-- Center: notes -->
@@ -145,11 +155,8 @@
       <textarea id="notes" spellcheck="true"></textarea>
     </div>
 
-    <!-- Right: next slide -->
-    <div class="preview-col">
-      <div class="preview-label">Next Slide</div>
-      <iframe id="preview-next" src="slides.html?preview" sandbox="allow-scripts allow-same-origin"></iframe>
-    </div>
+    <!-- Right: spacer to keep notes centered -->
+    <div></div>
   </div>
 
   <div class="bottom-bar">
