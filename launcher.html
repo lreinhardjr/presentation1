@@ -1,0 +1,149 @@
+<!--
+  launcher.html
+  --------------
+  Clean landing page that launches the presentation.  One click opens
+  two windows: the audience slides view and the private presenter view.
+  Served at http://localhost:3000 by the start script.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentation Launcher</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #0f0f0f; color: #e0e0e0; }
+
+  .launcher {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    height: 100%; text-align: center; padding: 2rem;
+  }
+
+  .title { font-size: 2.4rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.3em; }
+  .subtitle { font-size: 1rem; opacity: 0.5; margin-bottom: 3rem; }
+
+  .start-btn {
+    background: linear-gradient(135deg, #302b63, #24243e);
+    border: 1px solid #555; color: #fff; font-size: 1.2rem; font-weight: 600;
+    padding: 16px 48px; border-radius: 12px; cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .start-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+  .start-btn:active { transform: translateY(0); }
+
+  .status {
+    margin-top: 2rem; font-size: 0.9rem; min-height: 1.4em; color: #aaa;
+  }
+
+  .links {
+    display: none; margin-top: 1.5rem; text-align: center;
+  }
+  .links p {
+    font-size: 0.85rem; color: #888; margin-bottom: 0.8rem;
+  }
+  .link-row {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  }
+  .link-btn {
+    display: inline-block; text-decoration: none;
+    background: #222; border: 1px solid #444; color: #e0e0e0;
+    padding: 12px 28px; border-radius: 8px; font-size: 0.95rem; font-weight: 600;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .link-btn:hover { background: #2a2a2a; border-color: #888; }
+  .link-btn.primary { background: linear-gradient(135deg, #302b63, #24243e); border-color: #555; }
+  .link-btn.primary:hover { border-color: #999; }
+
+  .relaunch-btn {
+    display: none; margin-top: 1.2rem;
+    background: none; border: 1px solid #444; color: #aaa;
+    padding: 8px 24px; border-radius: 8px; cursor: pointer; font-size: 0.85rem;
+  }
+  .relaunch-btn:hover { border-color: #888; color: #ddd; }
+
+  .tip {
+    display: none; margin-top: 2rem; padding: 16px 24px; background: #1a1a2e;
+    border: 1px solid #333; border-radius: 8px; max-width: 500px; text-align: left;
+    font-size: 0.85rem; line-height: 1.6; color: #aaa;
+  }
+  .tip strong { color: #e0e0e0; }
+</style>
+</head>
+<body>
+
+<div class="launcher">
+  <div class="title">Portfolio Presentation</div>
+  <div class="subtitle">Demo Deck &middot; 5 slides</div>
+
+  <button class="start-btn" id="start-btn">Start Presentation</button>
+
+  <div class="status" id="status"></div>
+
+  <div class="links" id="links">
+    <p>Open each link below (right-click and choose "Open in New Window" for the best experience):</p>
+    <div class="link-row">
+      <a class="link-btn primary" href="slides.html" target="_blank">Slides (Audience View)</a>
+      <a class="link-btn" href="presenter.html" target="_blank">Presenter Notes</a>
+    </div>
+  </div>
+
+  <button class="relaunch-btn" id="relaunch-btn">Try Again</button>
+
+  <div class="tip" id="tip">
+    <strong>Popup blocked?</strong> Your browser blocked the windows from opening automatically.
+    Use the links above to open them manually — they'll still sync together automatically.
+  </div>
+</div>
+
+<script>
+  const startBtn    = document.getElementById('start-btn');
+  const relaunchBtn = document.getElementById('relaunch-btn');
+  const statusEl    = document.getElementById('status');
+  const linksEl     = document.getElementById('links');
+  const tipEl       = document.getElementById('tip');
+
+  function launch() {
+    // Try opening slides window first
+    const sw = Math.round(screen.availWidth * 0.95);
+    const sh = Math.round(screen.availHeight * 0.95);
+    const slidesWin = window.open(
+      'slides.html', 'slides',
+      `width=${sw},height=${sh},left=0,top=0,menubar=no,toolbar=no,location=no,status=no`
+    );
+
+    // Try opening presenter window
+    const pw = 800, ph = 700;
+    const pl = Math.round((screen.availWidth - pw) / 2);
+    const pt = Math.round((screen.availHeight - ph) / 2);
+    const presenterWin = window.open(
+      'presenter.html', 'presenter',
+      `width=${pw},height=${ph},left=${pl},top=${pt},menubar=no,toolbar=no,location=no,status=no`
+    );
+
+    // Check if popups were blocked
+    const slidesBlocked = !slidesWin || slidesWin.closed;
+    const presenterBlocked = !presenterWin || presenterWin.closed;
+
+    if (slidesBlocked || presenterBlocked) {
+      // Popups were blocked — show manual links
+      statusEl.textContent = 'Your browser blocked the popup windows.';
+      linksEl.style.display = 'block';
+      tipEl.style.display = 'block';
+      startBtn.style.display = 'none';
+      relaunchBtn.style.display = 'inline-block';
+    } else {
+      // Both opened successfully
+      statusEl.textContent = 'Presentation running — both windows are open.';
+      linksEl.style.display = 'none';
+      tipEl.style.display = 'none';
+      startBtn.style.display = 'none';
+      relaunchBtn.style.display = 'inline-block';
+    }
+  }
+
+  startBtn.addEventListener('click', launch);
+  relaunchBtn.addEventListener('click', launch);
+</script>
+</body>
+</html>

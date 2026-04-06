@@ -1,0 +1,97 @@
+<!--
+  slides.html
+  -----------
+  Audience-facing slide window.  Shows only the slides — no notes, no
+  controls, no chrome.  Stays in sync with the presenter window via
+  BroadcastChannel.  Keyboard navigation: → / Space = next, ← = prev,
+  Escape = first slide.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slides</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #000; }
+
+  .slide { display: none; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; padding: 6vh 8vw; text-align: center; color: #fff; }
+  .slide.active { display: flex; }
+
+  .slide h1 { font-size: clamp(2rem, 5vw, 4.5rem); font-weight: 700; margin-bottom: 0.4em; letter-spacing: -0.02em; }
+  .slide p  { font-size: clamp(1rem, 2vw, 1.6rem); line-height: 1.6; max-width: 36em; opacity: 0.85; }
+  .slide .tag { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.15em; opacity: 0.5; margin-bottom: 1.2em; }
+
+  /* Individual slide backgrounds */
+  #slide-1 { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); }
+  #slide-2 { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); }
+  #slide-3 { background: linear-gradient(135deg, #0d1b2a, #1b263b, #415a77); }
+  #slide-4 { background: linear-gradient(135deg, #1b1b2f, #162447, #1f4068); }
+  #slide-5 { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); }
+</style>
+</head>
+<body>
+
+<!-- Slide 1 -->
+<div class="slide active" id="slide-1">
+  <div class="tag">Portfolio Presentation</div>
+  <h1>Welcome</h1>
+  <p>Thanks for being here. Let's walk through my work, my process, and how we might collaborate.</p>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="slide-2">
+  <div class="tag">Background</div>
+  <h1>About Me</h1>
+  <p>Designer and developer with a passion for building clean, thoughtful digital experiences that solve real problems.</p>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide" id="slide-3">
+  <div class="tag">Portfolio</div>
+  <h1>My Work</h1>
+  <p>From brand identities to interactive web apps — here's a look at selected projects across different disciplines.</p>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide" id="slide-4">
+  <div class="tag">Deep Dive</div>
+  <h1>Case Study</h1>
+  <p>A redesign that cut user onboarding time by 40% and increased retention — here's how it happened.</p>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide" id="slide-5">
+  <div class="tag">Get in Touch</div>
+  <h1>Contact</h1>
+  <p>hello@example.com &nbsp;·&nbsp; example.com &nbsp;·&nbsp; @handle</p>
+</div>
+
+<script type="module">
+import { PresenterSync } from './js/presenter-sync.js';
+
+const slides = document.querySelectorAll('.slide');
+const TOTAL  = slides.length;
+const isPreview = new URLSearchParams(location.search).has('preview');
+
+function showSlide(n) {
+  slides.forEach((s, i) => s.classList.toggle('active', i === n - 1));
+}
+
+// Preview iframes skip sync — the presenter controls them directly
+if (!isPreview) {
+  const sync = new PresenterSync(TOTAL, showSlide);
+
+  // On load, ask the presenter window (if open) what slide we should be on
+  sync.requestSync();
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); sync.next(); }
+    else if (e.key === 'ArrowLeft')               { e.preventDefault(); sync.prev(); }
+    else if (e.key === 'Escape')                   { sync.first(); }
+  });
+}
+</script>
+</body>
+</html>

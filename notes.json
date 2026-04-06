@@ -1,0 +1,24 @@
+{
+  "slides": {
+    "1": {
+      "title": "Welcome",
+      "notes": "Welcome everyone to this presentation.\n\nIntroduce yourself and set the tone.\nMention what you'll cover today: background, work samples, and how to get in touch."
+    },
+    "2": {
+      "title": "About Me",
+      "notes": "Brief personal introduction.\n\nKey points:\n- Years of experience\n- Areas of specialization\n- What drives your work\n\nKeep it conversational and authentic."
+    },
+    "3": {
+      "title": "My Work",
+      "notes": "Overview of your portfolio and skill areas.\n\nHighlight 2-3 key strengths.\nMention the range of projects you've worked on.\nTransition into the detailed case study next."
+    },
+    "4": {
+      "title": "Case Study",
+      "notes": "Walk through a specific project in detail.\n\nStructure:\n1. The problem / challenge\n2. Your approach and process\n3. The outcome and results\n4. What you learned\n\nUse concrete numbers if possible."
+    },
+    "5": {
+      "title": "Contact",
+      "notes": "Wrap up and invite questions.\n\nShare your contact details:\n- Email\n- Portfolio URL\n- LinkedIn or other socials\n\nThank the audience for their time."
+    }
+  }
+}
